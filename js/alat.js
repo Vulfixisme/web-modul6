@@ -18,6 +18,10 @@ export const ribuan = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
 export const urutan = (p) => [...p.keys()].sort((a, b) => p[b] - p[a]);   // indeks dari peluang terbesar
 
 // ------------------------------------------------------------ Model
+// Ukuran tensor dikirim ke GPU sebagai angka, bukan ditulis ke dalam program. Satu program GPU jadi bisa dipakai
+// untuk banyak ukuran, sehingga prediksi pertama tiap model 2 sampai 4 kali lebih cepat.
+tf.env().set("WEBGL_USE_SHAPES_UNIFORMS", true);
+
 const model = {};          // nama: Promise model yang sudah atau sedang dimuat
 const pelapor = {};        // nama: fungsi yang ingin tahu kemajuan unduhan
 export const waktu = {};   // nama: { muat, prediksi } dalam milidetik
@@ -34,6 +38,14 @@ export function muat(nama, lapor) {
     const mulai = performance.now();
     const m = await tf.loadGraphModel(`${ASAL_MODEL}${nama}/model.json`, { onProgress: (f) => pelapor[nama]?.forEach((l) => l(f)) });
     waktu[nama] = { muat: performance.now() - mulai };
+    // Pemanasan: prediksi pertama menyusun program GPU (shader) dan bisa makan beberapa detik.
+    // Dikerjakan di sini dengan masukan nol, supaya jedanya tertutup tanda "Memuat" dan tebakan pertama langsung cepat.
+    const awal = performance.now();
+    const nol = Object.fromEntries(m.inputs.map((i) => [i.name, tf.zeros(i.shape.map((d) => (d > 0 ? d : 16)), i.dtype)]));
+    const hasil = m.predict(nol);
+    await hasil.data();
+    tf.dispose([hasil, ...Object.values(nol)]);
+    waktu[nama].panas = performance.now() - awal;
     return m;
   })().catch((e) => { delete model[nama]; throw e; });
   return model[nama];
