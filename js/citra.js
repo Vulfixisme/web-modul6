@@ -1,8 +1,11 @@
-import { h, koma, muatDenganTampilan, peluang, pesanGagal, prediksi, radio } from "./alat.js";
+import { ASAL_GAMBAR, h, koma, muatDenganTampilan, peluang, pesanGagal, prediksi, radio } from "./alat.js";
 import { kecilkan, keTensor, nyalakan } from "./kamera.js";
 
 export const KELAS  = ["Kertas", "Batu", "Gunting"];   // urutan keluaran model
 export const GAMBAR = ["paper", "rock", "scissors"];
+// Foto contoh. crossorigin dipasang sebelum src, supaya isi foto dari GitHub tetap boleh dibaca model.
+export const alamatFoto = (g) => `${ASAL_GAMBAR}${g}.png`;
+export const fotoContoh = (g, atribut = {}) => h("img", { crossorigin: "anonymous", src: alamatFoto(g), ...atribut });
 export const MODEL_CITRA = ["EfficientNetV2B0", "EfficientNetB0", "MobileNetV3Small", "MobileNetV2"];   // urut dari accuracy latar acak tertinggi
 
 export const tebakTangan = (nama, canvas) => prediksi(nama, () => keTensor(canvas));
@@ -73,6 +76,7 @@ export function buka(wadah, info) {
     const ini = ++sesi;
     terakhir = alamat;
     const img = new Image();
+    img.crossOrigin = "anonymous";   // foto contoh bisa berasal dari GitHub
     img.src = alamat;
     try {
       await img.decode();
@@ -103,8 +107,8 @@ export function buka(wadah, info) {
       petunjuk("Belum ada gambar.");
     } else {
       alat.replaceChildren(h("div", { class: "foto" }, GAMBAR.map((g, i) =>
-        h("button", { type: "button", gaya: "padding:.3rem", "aria-label": `Contoh ${KELAS[i]}`, onclick: () => dariGambar(`gambar/${g}.png`) },
-          h("img", { src: `gambar/${g}.png`, alt: "" })))));
+        h("button", { type: "button", gaya: "padding:.3rem", "aria-label": `Contoh ${KELAS[i]}`, onclick: () => dariGambar(alamatFoto(g)) },
+          fotoContoh(g, { alt: "" })))));
       petunjuk("Pilih salah satu foto.");
     }
   }

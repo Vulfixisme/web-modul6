@@ -26,10 +26,12 @@ const model = {};          // nama: Promise model yang sudah atau sedang dimuat
 const pelapor = {};        // nama: fungsi yang ingin tahu kemajuan unduhan
 export const waktu = {};   // nama: { muat, prediksi } dalam milidetik
 
-// Di komputer sendiri model dibaca dari folder models/. Di hosting, model diambil dari GitHub:
-// server Skalo memakai HTTP/3, dan lewat HTTP/3 file model belasan MB bisa butuh beberapa menit.
-const LOKAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-export const ASAL_MODEL = LOKAL ? "models/" : "https://raw.githubusercontent.com/Vulfixisme/web-modul6/main/models/";
+// Di komputer sendiri model dan foto contoh dibaca dari folder lokal. Di hosting, keduanya diambil dari GitHub:
+// server Skalo memakai HTTP/3, dan lewat HTTP/3 file biner seperti model dan PNG bisa tertahan beberapa menit.
+const LOKAL  = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+const GITHUB = "https://raw.githubusercontent.com/Vulfixisme/web-modul6/main/";
+export const ASAL_MODEL  = LOKAL ? "models/" : `${GITHUB}models/`;
+export const ASAL_GAMBAR = LOKAL ? "gambar/" : `${GITHUB}gambar/`;
 
 export function muat(nama, lapor) {
   if (lapor) (pelapor[nama] ??= new Set()).add(lapor);

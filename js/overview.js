@@ -1,5 +1,5 @@
 import { h, koma, persen, tabel, urutan } from "./alat.js";
-import { GAMBAR, KELAS, MODEL_CITRA as CITRA } from "./citra.js";
+import { fotoContoh, GAMBAR, KELAS, MODEL_CITRA as CITRA } from "./citra.js";
 
 const LABEL_TEKS = { negative: "Negatif", neutral: "Netral", positive: "Positif" };
 // Dari model.summary() di notebook: base ImageNet ditambah kepala Dense tiga kelas
@@ -110,7 +110,7 @@ export function buka(wadah, info) {
       [h("p", {}, "Data berisi 2.520 foto tangan buatan komputer, semuanya berlatar putih. Keempat model sudah mengenal gambar umum dari ImageNet: " +
          "MobileNetV2 dan EfficientNetB0 dari Modul 5, ditambah MobileNetV3Small dan EfficientNetV2B0."),
        h("p", {}, "Supaya tahan terhadap latar webcam, latar tiap foto saya ganti acak setiap epoch. Saya melatih kepalanya dulu, lalu membuka lapisan teratas base."),
-       h("div", { class: "foto" }, GAMBAR.map((g, i) => h("img", { src: `gambar/${g}.png`, alt: KELAS[i] })))],
+       h("div", { class: "foto" }, GAMBAR.map((g, i) => fotoContoh(g, { alt: KELAS[i] })))],
       "Coba dengan kamera", "citra",
       [tabelCitra(info),
        h("p", { class: "kecil" }, "Test: 378 foto test berlatar putih. Latar acak: foto yang sama, latarnya diganti acak. " +

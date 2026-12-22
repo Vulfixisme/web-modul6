@@ -1,6 +1,6 @@
 // Suit lawan komputer. Aturannya sama dengan halaman Other di versi Streamlit.
 import { h, koma, muatDenganTampilan, persen, radio } from "./alat.js";
-import { GAMBAR, KELAS, MODEL_CITRA, tebakTangan } from "./citra.js";
+import { fotoContoh, GAMBAR, KELAS, MODEL_CITRA, tebakTangan } from "./citra.js";
 import { nyalakan } from "./kamera.js";
 
 const HITUNG_MUNDUR = 3;     // detik
@@ -78,7 +78,7 @@ export function buka(wadah, info) {
         h("div", { class: "tumpuk rapat" }, foto(potongan, `Yang dilihat ${dipakai}`),
           h("p", {}, "Kamu: ", h("strong", {}, KELAS[kamu]), ` (keyakinan ${persen(p[kamu], 1)})`)),
         h("div", { class: "tumpuk rapat" },
-          foto(h("img", { src: `gambar/${GAMBAR[komputer]}.png`, alt: KELAS[komputer], gaya: "width:100%;background:#fff" }), "Pilihan komputer"),
+          foto(fotoContoh(GAMBAR[komputer], { alt: KELAS[komputer], gaya: "width:100%;background:#fff" }), "Pilihan komputer"),
           h("p", {}, "Komputer: ", h("strong", {}, KELAS[komputer])))));
   }
 
