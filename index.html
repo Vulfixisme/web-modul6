@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dashboard Modul 6</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230f6b4f'/><path d='M4 11V8m4 3V4m4 7V6' stroke='white' stroke-width='2'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2317181a'/><path d='M4 11V8m4 3V4m4 7V6' stroke='white' stroke-width='2'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="gaya.css">
 <script>
 document.documentElement.dataset.tema = localStorage.getItem("tema")
@@ -15,8 +16,11 @@ document.documentElement.dataset.tema = localStorage.getItem("tema")
 </head>
 <body>
 <header class="menu">
-  <nav id="menu" aria-label="Halaman"></nav>
-  <button id="tema" class="tombol-kecil" type="button"></button>
+  <div class="menu-isi">
+    <a class="merek" href="#/overview">MODUL 6 / ML</a>
+    <nav id="menu" aria-label="Halaman"></nav>
+    <button id="tema" class="tombol-kecil" type="button"></button>
+  </div>
 </header>
 <main id="halaman"></main>
 <noscript>Halaman ini butuh JavaScript, karena modelnya berjalan di browser.</noscript>

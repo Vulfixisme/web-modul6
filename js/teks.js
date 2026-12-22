@@ -71,9 +71,9 @@ export function buka(wadah, info) {
     tempat.replaceChildren(
       h("p", { class: "kata" }, kata.flatMap((w, k) => [h("span", {
         title: `Tanpa kata ini, peluang ${LABEL[i]} ${selisih[k] >= 0 ? "turun" : "naik"} ${koma(Math.abs(selisih[k]) * 100, 1)} poin`,
-        gaya: `background:color-mix(in srgb, var(${selisih[k] >= 0 ? "--hijau" : "--lawan"}) ${Math.round(Math.abs(selisih[k]) / besar * 55)}%, transparent)`,
+        gaya: `background:color-mix(in srgb, var(${selisih[k] >= 0 ? "--dukung" : "--lawan"}) ${Math.round(Math.abs(selisih[k]) / besar * 55)}%, transparent)`,
       }, w), " "])),
-      h("p", { class: "kecil" }, `Saya menghapus kata satu per satu dan mengukur perubahannya. Hijau: kata itu mendukung ${LABEL[i]}. ` +
+      h("p", { class: "kecil" }, `Saya menghapus kata satu per satu dan mengukur perubahannya. Biru: kata itu mendukung ${LABEL[i]}. ` +
         `Oranye: kata itu melawannya. Warna paling pekat setara ${koma(besar * 100, 1)} poin. Arahkan kursor ke kata untuk melihat angkanya.`));
   }
 

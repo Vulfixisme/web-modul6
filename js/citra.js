@@ -3,7 +3,7 @@ import { kecilkan, keTensor, nyalakan } from "./kamera.js";
 
 export const KELAS  = ["Kertas", "Batu", "Gunting"];   // urutan keluaran model
 export const GAMBAR = ["paper", "rock", "scissors"];
-export const MODEL_CITRA = ["EfficientNetV2B0", "EfficientNetB0", "MobileNetV3Small", "MobileNetV2"];   // urut dari accuracy test tertinggi
+export const MODEL_CITRA = ["EfficientNetV2B0", "EfficientNetB0", "MobileNetV3Small", "MobileNetV2"];   // urut dari accuracy latar acak tertinggi
 
 export const tebakTangan = (nama, canvas) => prediksi(nama, () => keTensor(canvas));
 

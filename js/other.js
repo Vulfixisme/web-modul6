@@ -78,7 +78,7 @@ export function buka(wadah, info) {
         h("div", { class: "tumpuk rapat" }, foto(potongan, `Yang dilihat ${dipakai}`),
           h("p", {}, "Kamu: ", h("strong", {}, KELAS[kamu]), ` (keyakinan ${persen(p[kamu], 1)})`)),
         h("div", { class: "tumpuk rapat" },
-          foto(h("img", { src: `gambar/${GAMBAR[komputer]}.png`, alt: KELAS[komputer], gaya: "width:100%;border-radius:4px;background:#fff" }), "Pilihan komputer"),
+          foto(h("img", { src: `gambar/${GAMBAR[komputer]}.png`, alt: KELAS[komputer], gaya: "width:100%;background:#fff" }), "Pilihan komputer"),
           h("p", {}, "Komputer: ", h("strong", {}, KELAS[komputer])))));
   }
 
