@@ -1,8 +1,9 @@
 // Tokenizer WordPiece milik BERT, ditulis ulang dalam JavaScript.
+import { ASAL_MODEL } from "./alat.js";
 let kamus;
 
 function muatKamus() {
-  kamus ??= fetch("models/kamus.txt").then((r) => r.text()).then((t) => new Map(t.split("\n").map((k, i) => [k, i])));
+  kamus ??= fetch(`${ASAL_MODEL}kamus.txt`).then((r) => r.text()).then((t) => new Map(t.split("\n").map((k, i) => [k, i])));
   return kamus;
 }
 

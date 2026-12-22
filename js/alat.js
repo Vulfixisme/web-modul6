@@ -22,12 +22,17 @@ const model = {};          // nama: Promise model yang sudah atau sedang dimuat
 const pelapor = {};        // nama: fungsi yang ingin tahu kemajuan unduhan
 export const waktu = {};   // nama: { muat, prediksi } dalam milidetik
 
+// Di komputer sendiri model dibaca dari folder models/. Di hosting, model diambil dari GitHub:
+// server Skalo memakai HTTP/3, dan lewat HTTP/3 file model belasan MB bisa butuh beberapa menit.
+const LOKAL = ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+export const ASAL_MODEL = LOKAL ? "models/" : "https://raw.githubusercontent.com/Vulfixisme/web-modul6/main/models/";
+
 export function muat(nama, lapor) {
   if (lapor) (pelapor[nama] ??= new Set()).add(lapor);
   model[nama] ??= (async () => {
     await tf.ready();
     const mulai = performance.now();
-    const m = await tf.loadGraphModel(`models/${nama}/model.json`, { onProgress: (f) => pelapor[nama]?.forEach((l) => l(f)) });
+    const m = await tf.loadGraphModel(`${ASAL_MODEL}${nama}/model.json`, { onProgress: (f) => pelapor[nama]?.forEach((l) => l(f)) });
     waktu[nama] = { muat: performance.now() - mulai };
     return m;
   })().catch((e) => { delete model[nama]; throw e; });
